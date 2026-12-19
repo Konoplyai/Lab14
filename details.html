@@ -201,6 +201,17 @@
       </section>
     </template>
 
+    <template id="error-template">
+      <section class="not-found" aria-labelledby="error-title">
+        <h1 id="error-title">Не вдалося завантажити товар</h1>
+        <p class="product-page__error" role="alert"></p>
+        <p class="form__actions">
+          <button class="button button--primary" type="button" data-action="retry">Спробувати ще раз</button>
+          <a href="./index.html">Повернутися до каталогу</a>
+        </p>
+      </section>
+    </template>
+
     <!-- Картка для блоку «Схожі товари» (та сама, що в каталозі) -->
     <template id="product-card-template">
       <li class="catalog__item">
