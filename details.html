@@ -193,25 +193,6 @@
       </article>
     </template>
 
-    <template id="not-found-template">
-      <section class="not-found" aria-labelledby="not-found-title">
-        <h1 id="not-found-title">Позицію не знайдено</h1>
-        <p class="not-found__lead">Такого товару в каталозі немає: можливо, його прибрали або в адресі помилка.</p>
-        <p><a href="./index.html">Перейти до каталогу</a></p>
-      </section>
-    </template>
-
-    <template id="error-template">
-      <section class="not-found" aria-labelledby="error-title">
-        <h1 id="error-title">Не вдалося завантажити товар</h1>
-        <p class="product-page__error" role="alert"></p>
-        <p class="form__actions">
-          <button class="button button--primary" type="button" data-action="retry">Спробувати ще раз</button>
-          <a href="./index.html">Повернутися до каталогу</a>
-        </p>
-      </section>
-    </template>
-
     <!-- Картка для блоку «Схожі товари» (та сама, що в каталозі) -->
     <template id="product-card-template">
       <li class="catalog__item">
@@ -261,6 +242,26 @@
         </article>
       </li>
     </template>
+
+    <template id="not-found-template">
+      <section class="not-found" aria-labelledby="not-found-title">
+        <h1 id="not-found-title">Позицію не знайдено</h1>
+        <p class="not-found__lead">Такого товару в каталозі немає: можливо, його прибрали або в адресі помилка.</p>
+        <p><a href="./index.html">Перейти до каталогу</a></p>
+      </section>
+    </template>
+
+    <template id="error-template">
+      <section class="not-found" aria-labelledby="error-title">
+        <h1 id="error-title">Не вдалося завантажити товар</h1>
+        <p class="product-page__error" role="alert"></p>
+        <p class="form__actions">
+          <button class="button button--primary" type="button" data-action="retry">Спробувати ще раз</button>
+          <a href="./index.html">Повернутися до каталогу</a>
+        </p>
+      </section>
+    </template>
+
   </main>
 
   <footer class="site-footer page__footer" id="contacts">
