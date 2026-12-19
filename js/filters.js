@@ -37,7 +37,7 @@ export function parseFilterState(search) {
     };
 }
 /** Параметри адреси для режиму налагодження сервісу (readMockOptions). */
-const DEBUG_PARAMS = ['delay', 'failureRate'];
+const DEBUG_PARAMS = ['delay', 'failureRate', 'source'];
 /** Адреса сторінки зі станом у параметрах; значення за замовчуванням не записуються. */
 export function buildFilterUrl(state, href) {
     const url = new URL(href);

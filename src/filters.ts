@@ -42,7 +42,7 @@ export function parseFilterState(search: string): FilterState {
 }
 
 /** Параметри адреси для режиму налагодження сервісу (readMockOptions). */
-const DEBUG_PARAMS = ['delay', 'failureRate'] as const;
+const DEBUG_PARAMS = ['delay', 'failureRate', 'source'] as const;
 
 /** Адреса сторінки зі станом у параметрах; значення за замовчуванням не записуються. */
 export function buildFilterUrl(state: FilterState, href: string): string {

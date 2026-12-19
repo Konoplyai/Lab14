@@ -3,9 +3,9 @@
  * зберігає стан, реєструє обробники й викликає функції інших модулів.
  * Дані більше не імпортуються сторінкою: їх повертає сервіс із затримкою.
  */
-import { products } from './data.js';
-import { reviews } from './reviews-data.js';
-import { createMockService, readMockOptions } from './mock-service.js';
+import { readMockOptions } from './mock-service.js';
+import { createService } from './create-service.js';
+import { readDataSource } from './config.js';
 import { loadCatalog } from './catalog-loader.js';
 import { renderCatalogState } from './catalog-view.js';
 import { toListState } from './load-state.js';
@@ -17,8 +17,9 @@ import { debounce } from './debounce.js';
 import { DEFAULT_STATE } from './types/filter-state.js';
 import { buildFilterUrl, getFilterControls, parseFilterState, readFilterState, writeFilterState, } from './filters.js';
 const SEARCH_DELAY_MS = 250;
-// Режим налагодження: ?delay=мс і ?failureRate=0..1 в адресі сторінки
-const service = createMockService(products, reviews, readMockOptions(window.location.search));
+// Джерело даних: API на localhost, імітація на GitHub Pages; ?source= має пріоритет.
+// Для імітації діє режим налагодження ?delay=мс і ?failureRate=0..1.
+const service = createService(readDataSource(new URL(window.location.href)), readMockOptions(window.location.search));
 // Кожен новий запит каталогу скасовує попередній
 const nextSignal = createLatestRequest();
 const form = requireElement('#filters-form', HTMLFormElement);

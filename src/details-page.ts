@@ -3,9 +3,9 @@
  * завантажує дані через loadDetails (з автоматичним повтором) і показує
  * стан: завантаження, товар, «не знайдено» або помилку з кнопкою повтору.
  */
-import { products } from './data.js';
-import { reviews } from './reviews-data.js';
-import { createMockService, readMockOptions } from './mock-service.js';
+import { readMockOptions } from './mock-service.js';
+import { createService } from './create-service.js';
+import { readDataSource } from './config.js';
 import { loadDetails } from './details-loader.js';
 import { NotFoundError } from './errors.js';
 import { requireElement } from './dom.js';
@@ -19,8 +19,9 @@ import { describeError } from './load-state.js';
 import { DEFAULT_RETRY, retry } from './retry.js';
 import { REQUEST_TIMEOUT_MS } from './config.js';
 
-// Режим налагодження: ?delay=мс і ?failureRate=0..1 в адресі сторінки
-const service = createMockService(products, reviews, readMockOptions(window.location.search));
+// Джерело даних: API на localhost, імітація на GitHub Pages; ?source= має пріоритет.
+// Для імітації діє режим налагодження ?delay=мс і ?failureRate=0..1.
+const service = createService(readDataSource(new URL(window.location.href)), readMockOptions(window.location.search));
 
 const view: DetailsView = {
   root: requireElement('#product-root', HTMLDivElement),
