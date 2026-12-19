@@ -11,13 +11,13 @@ import { formatFoundCount } from './format.js';
 import { renderStats } from './stats.js';
 import { isAbortError } from './errors.js';
 import { withTimeout } from './latest-request.js';
+import { DEFAULT_RETRY, retry } from './retry.js';
+import { REQUEST_TIMEOUT_MS } from './config.js';
 import type { ProductService } from './product-service.js';
 import type { FilterState } from './types/filter-state.js';
 import type { Product } from './types/product.js';
 
 export const LOADING_TEXT = 'Завантаження…';
-/** Запит каталогу, що висить довше, для користувача гірший за помилку. */
-export const CATALOG_TIMEOUT_MS = 5000;
 export const TIMEOUT_TEXT = 'Сервер не відповідає понад 5 секунд. Перевірте з\'єднання й оновіть сторінку.';
 export const FAILURE_TEXT = 'Не вдалося завантажити каталог: сервіс тимчасово недоступний. Спробуйте оновити сторінку пізніше.';
 
@@ -90,7 +90,11 @@ export async function loadCatalog(
 ): Promise<readonly Product[] | null> {
   showLoading(view);
   try {
-    const items = await service.searchProducts(state.query, withTimeout(signal, CATALOG_TIMEOUT_MS));
+    // Тимчасові збої повторюються автоматично; кожна спроба - з власним тайм-аутом
+    const items = await retry(
+      () => service.searchProducts(state.query, withTimeout(signal, REQUEST_TIMEOUT_MS)),
+      { ...DEFAULT_RETRY, signal },
+    );
     showItems(view, state, items, options);
     return items;
   } catch (error) {
