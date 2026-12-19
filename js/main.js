@@ -6,7 +6,9 @@
 import { products } from './data.js';
 import { reviews } from './reviews-data.js';
 import { createMockService, readMockOptions } from './mock-service.js';
-import { loadCatalog, showItems } from './catalog-loader.js';
+import { loadCatalog } from './catalog-loader.js';
+import { renderCatalogState } from './catalog-view.js';
+import { toListState } from './load-state.js';
 import { createLatestRequest } from './latest-request.js';
 import { requireElement } from './dom.js';
 import { handleCatalogClick } from './actions.js';
@@ -25,8 +27,14 @@ const controls = getFilterControls(form);
 const view = {
     list: requireElement('#catalog-list', HTMLUListElement),
     template: requireElement('#product-card-template', HTMLTemplateElement),
+    skeletonTemplate: requireElement('#skeleton-card-template', HTMLTemplateElement),
     status: requireElement('#catalog-count', HTMLParagraphElement),
     statsList: requireElement('#stats-list', HTMLDListElement),
+    errorBox: requireElement('#catalog-error', HTMLDivElement),
+    errorText: requireElement('#catalog-error-text', HTMLParagraphElement),
+    retryButton: requireElement('#catalog-retry', HTMLButtonElement),
+    emptyBox: requireElement('#catalog-empty', HTMLDivElement),
+    emptyText: requireElement('#catalog-empty-text', HTMLParagraphElement),
     baseHref: window.location.href,
 };
 // Стан інтерфейсу - один об'єкт; початкове значення - з адреси (або DEFAULT_STATE)
@@ -34,7 +42,7 @@ let state = parseFilterState(window.location.search);
 // Останній отриманий від сервісу список (результат пошуку)
 let loaded = [];
 const favorites = new Set();
-const renderOptions = { favorites, resetFormId: form.id };
+const renderOptions = { favorites };
 writeFilterState(controls, state);
 function saveUrl() {
     window.history.replaceState(null, '', buildFilterUrl(state, window.location.href));
@@ -50,12 +58,12 @@ async function reload() {
 /** Категорія, наявність, сортування - без запиту, з уже отриманого списку. */
 function rerender() {
     saveUrl();
-    if (view.list.getAttribute('aria-busy') === 'true') {
-        // Відповідь ще не прийшла: новий запит скасує старий і врахує новий стан
+    if (view.list.getAttribute('aria-busy') === 'true' || !view.errorBox.hidden) {
+        // Відповіді ще немає або була помилка: новий запит з новим станом
         void reload();
         return;
     }
-    showItems(view, state, loaded, renderOptions);
+    renderCatalogState(view, toListState(loaded), state, renderOptions);
 }
 function applyForm() {
     const next = readFilterState(new FormData(form));
@@ -97,7 +105,7 @@ form.addEventListener('submit', (event) => {
 });
 // Під час події reset поля ще мають старі значення, тому стан - з константи
 form.addEventListener('reset', () => {
-    const resetFromEmptyState = view.list.contains(document.activeElement);
+    const resetFromEmptyState = view.emptyBox.contains(document.activeElement);
     state = { ...DEFAULT_STATE };
     void reload();
     // Кнопка скидання в порожньому стані зникне разом зі старим рендером:
@@ -107,5 +115,9 @@ form.addEventListener('reset', () => {
     }
 });
 view.list.addEventListener('click', (event) => handleCatalogClick(event, view.list, handleFavoriteToggle));
+// Ручний повтор - з поточним станом фільтрів
+view.retryButton.addEventListener('click', () => {
+    void reload();
+});
 void reload();
 //# sourceMappingURL=main.js.map

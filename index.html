@@ -92,7 +92,27 @@
       <noscript>
         <p class="catalog__noscript">Каталог будується засобами JavaScript. Увімкніть JavaScript у браузері, щоб побачити товари.</p>
       </noscript>
+      <div class="catalog__message catalog__message--error" id="catalog-error" role="alert" hidden>
+        <p class="catalog__message-text" id="catalog-error-text"></p>
+        <button class="button button--primary" type="button" id="catalog-retry">Спробувати ще раз</button>
+      </div>
+      <div class="catalog__message" id="catalog-empty" hidden>
+        <p class="catalog__message-text" id="catalog-empty-text"></p>
+        <button class="button button--secondary" type="reset" form="filters-form">Скинути фільтри</button>
+      </div>
       <ul class="catalog__list" id="catalog-list"></ul>
+
+      <!-- Скелетна картка (ЛР 14): ті самі чотири рядки підсітки, що й у картки -->
+      <template id="skeleton-card-template">
+        <li class="catalog__item catalog__item--skeleton" aria-hidden="true">
+          <div class="product-card skeleton">
+            <span class="skeleton__block skeleton__title"></span>
+            <span class="skeleton__block skeleton__image"></span>
+            <span class="skeleton__lines"><span class="skeleton__block skeleton__line"></span><span class="skeleton__block skeleton__line skeleton__line--short"></span></span>
+            <span class="skeleton__lines"><span class="skeleton__block skeleton__line skeleton__line--short"></span><span class="skeleton__block skeleton__button"></span></span>
+          </div>
+        </li>
+      </template>
 
       <template id="product-card-template">
         <li class="catalog__item">

@@ -1468,6 +1468,64 @@
     max-inline-size: var(--text-width);
   }
 
+  /* --- Стани каталогу (ЛР 14): повідомлення, скелетні картки --- */
+  .catalog__message {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-m);
+    padding: var(--space-xl) var(--space-l);
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface);
+    text-align: center;
+  }
+
+  .catalog__message[hidden] {
+    display: none;
+  }
+
+  .catalog__message--error {
+    border-style: solid;
+  }
+
+  .catalog__message-text {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-l);
+  }
+
+  .skeleton {
+    padding: var(--space-l);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface);
+  }
+
+  .skeleton__block {
+    display: block;
+    border-radius: var(--radius-s);
+    background-color: var(--color-surface-alt);
+    animation: skeleton-pulse 1.2s ease-in-out infinite alternate;
+  }
+
+  .skeleton__title { block-size: 1.75rem; inline-size: 75%; }
+  .skeleton__image { aspect-ratio: 4 / 3; }
+  .skeleton__lines { display: grid; gap: var(--space-s); align-content: start; }
+  .skeleton__line { block-size: 1rem; }
+  .skeleton__line--short { inline-size: 55%; }
+  .skeleton__button { block-size: 2.5rem; inline-size: 45%; border-radius: var(--radius-pill); }
+  /* Нижня частина картки (категорія, ціна, склад, дата, кнопки) - найвища: резервуємо її висоту */
+  .skeleton__lines:last-child { min-block-size: 18.5rem; align-content: space-between; }
+
+  @keyframes skeleton-pulse {
+    from { opacity: 1; }
+    to { opacity: 0.45; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton__block { animation: none; }
+  }
+
   /* --- Відгуки й схожі товари на сторінці деталей (ЛР 13) --- */
   .reviews-list {
     display: grid;
