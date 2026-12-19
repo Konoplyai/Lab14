@@ -15,7 +15,7 @@ export interface FieldConstraints {
 
 export interface ValidationContext {
   items: readonly Product[]; // для унікальності назви
-  currentId: number | null; // товар, що редагується; null - новий
+  currentId: string | null; // товар, що редагується; null - новий
   today: string; // РРРР-ММ-ДД, формує точка входу
   values: Readonly<Record<string, FieldValue>>; // значення всіх полів форми
   constraints: FieldConstraints;

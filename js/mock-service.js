@@ -39,7 +39,7 @@ export function createMockService(products, reviews, options = DEFAULT_MOCK_OPTI
             const json = await respond(findById(products, id) ?? null, options, signal);
             const product = parseOne(json, isProduct);
             if (product === null) {
-                throw new NotFoundError(String(id));
+                throw new NotFoundError(id);
             }
             return product;
         },

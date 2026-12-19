@@ -42,7 +42,7 @@ export function pickRelated(product: Product, sameCategory: readonly Product[]):
  */
 export async function loadDetails(
   service: ProductService,
-  id: number,
+  id: string,
   signal?: AbortSignal,
 ): Promise<DetailsData> {
   const [productResult, reviewsResult] = await Promise.allSettled([

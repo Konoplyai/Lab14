@@ -10,8 +10,8 @@ import type { ProductReview } from './types/review.js';
 
 export interface ProductService {
   getProducts(signal?: AbortSignal): Promise<readonly Product[]>;
-  getProduct(id: number, signal?: AbortSignal): Promise<Product>;
+  getProduct(id: string, signal?: AbortSignal): Promise<Product>;
   getProductsByCategory(category: Category, signal?: AbortSignal): Promise<readonly Product[]>;
   searchProducts(query: string, signal?: AbortSignal): Promise<readonly Product[]>;
-  getReviews(productId: number, signal?: AbortSignal): Promise<readonly ProductReview[]>;
+  getReviews(productId: string, signal?: AbortSignal): Promise<readonly ProductReview[]>;
 }

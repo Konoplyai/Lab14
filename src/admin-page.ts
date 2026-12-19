@@ -40,9 +40,9 @@ function buildContext(): RuleContext {
   return { items: products, currentId: null, today: todayIso(new Date()), values: readFormValues(form) };
 }
 
-/** Новий id - наступний після найбільшого; масив products не змінюється. */
-function nextId(items: readonly Product[]): number {
-  return Math.max(0, ...items.map((product) => product.id)) + 1;
+/** Новий id - наступний після найбільшого числового; масив products не змінюється. */
+function nextId(items: readonly Product[]): string {
+  return String(Math.max(0, ...items.map((product) => Number(product.id) || 0)) + 1);
 }
 
 connectLiveValidation(form, { rules: RULES, dependencies: DEPENDENCIES, getContext: buildContext });

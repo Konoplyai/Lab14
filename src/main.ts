@@ -46,7 +46,7 @@ const view: CatalogView = {
 let state: FilterState = parseFilterState(window.location.search);
 // Останній отриманий від сервісу список (результат пошуку)
 let loaded: readonly Product[] = [];
-const favorites = new Set<number>();
+const favorites = new Set<string>();
 const renderOptions: CatalogRenderOptions = { favorites, resetFormId: form.id };
 writeFilterState(controls, state);
 
@@ -85,7 +85,7 @@ function applyForm(): void {
   }
 }
 
-function handleFavoriteToggle(id: number, pressed: boolean): void {
+function handleFavoriteToggle(id: string, pressed: boolean): void {
   if (pressed) {
     favorites.add(id);
   } else {

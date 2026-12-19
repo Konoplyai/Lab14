@@ -7,7 +7,7 @@ export const RATINGS = [1, 2, 3, 4, 5] as const;
 export type Rating = (typeof RATINGS)[number];
 
 export interface Review {
-  productId: number;
+  productId: string;
   authorName: string | null;
   email: string;
   phone: string | null; // +380XXXXXXXXX
@@ -23,8 +23,8 @@ export interface Review {
  * що віддає сервер усім відвідувачам.
  */
 export interface ProductReview {
-  readonly id: number;
-  productId: number;
+  readonly id: string;
+  productId: string;
   authorName: string;
   rating: Rating;
   comment: string;

@@ -122,9 +122,9 @@ export function formatAvailability(inStock: boolean): string {
  * Адреса сторінки деталей: buildDetailsUrl(2, 'https://…/Lab11/index.html')
  * → 'https://…/Lab11/details.html?id=2'. Значення кодує searchParams.
  */
-export function buildDetailsUrl(id: number, baseHref: string): string {
+export function buildDetailsUrl(id: string, baseHref: string): string {
   const url = new URL('details.html', baseHref);
-  url.searchParams.set('id', String(id));
+  url.searchParams.set('id', id);
   return url.href;
 }
 

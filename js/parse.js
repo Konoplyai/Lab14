@@ -38,7 +38,7 @@ function isProductPackage(value) {
 /** Перевіряє всі поля моделі «Товар», зокрема вкладені масиви specs і packages. */
 export function isProduct(value) {
     return isRecord(value)
-        && isNumber(value.id)
+        && isString(value.id)
         && isString(value.title)
         && isString(value.sku)
         && isString(value.category) && isCategory(value.category)
@@ -58,8 +58,8 @@ export function isProduct(value) {
 }
 export function isProductReview(value) {
     return isRecord(value)
-        && isNumber(value.id)
-        && isNumber(value.productId)
+        && isString(value.id)
+        && isString(value.productId)
         && isString(value.authorName)
         && isNumber(value.rating) && isRating(value.rating)
         && isString(value.comment)

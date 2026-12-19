@@ -36,8 +36,8 @@ function runAction(action, button, card, onFavoriteToggle) {
     switch (action) {
         case 'favorite': {
             const pressed = toggleFavorite(button);
-            const id = Number(card.dataset.id ?? '');
-            if (Number.isInteger(id)) {
+            const id = card.dataset.id ?? '';
+            if (id !== '') {
                 onFavoriteToggle(id, pressed);
             }
             break;

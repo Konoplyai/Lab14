@@ -53,12 +53,12 @@ export function createMockService(
       return parseList(await respond(products, options, signal), isProduct);
     },
 
-    async getProduct(id: number, signal?: AbortSignal): Promise<Product> {
+    async getProduct(id: string, signal?: AbortSignal): Promise<Product> {
       // Сервер повертає null для відсутнього товару (як 404 у ЛР 14)
       const json = await respond(findById(products, id) ?? null, options, signal);
       const product = parseOne(json, isProduct);
       if (product === null) {
-        throw new NotFoundError(String(id));
+        throw new NotFoundError(id);
       }
       return product;
     },
@@ -71,7 +71,7 @@ export function createMockService(
       return parseList(await respond(filterByQuery(products, query), options, signal), isProduct);
     },
 
-    async getReviews(productId: number, signal?: AbortSignal): Promise<readonly ProductReview[]> {
+    async getReviews(productId: string, signal?: AbortSignal): Promise<readonly ProductReview[]> {
       const found = reviews.filter((review) => review.productId === productId);
       return parseList(await respond(found, options, signal), isProductReview);
     },

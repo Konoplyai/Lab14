@@ -10,7 +10,7 @@ import type { Product } from './types/product.js';
 
 export const products: readonly Product[] = [
   {
-    id: 1,
+    id: '1',
     title: 'Насіння томату «Бичаче серце»',
     sku: 'NS-0001',
     category: 'seeds',
@@ -37,7 +37,7 @@ export const products: readonly Product[] = [
     ],
   },
   {
-    id: 2,
+    id: '2',
     title: 'Ґрунт універсальний, 10 л',
     sku: 'GR-0002',
     category: 'soil',
@@ -64,7 +64,7 @@ export const products: readonly Product[] = [
     ],
   },
   {
-    id: 3,
+    id: '3',
     title: 'Секатор садовий з храповим механізмом',
     sku: 'IN-0003',
     category: 'tools',
@@ -90,7 +90,7 @@ export const products: readonly Product[] = [
     ],
   },
   {
-    id: 4,
+    id: '4',
     title: 'Лійка пластикова з розсіювачем, 5 л',
     sku: 'PL-0004',
     category: 'watering',
@@ -116,7 +116,7 @@ export const products: readonly Product[] = [
     ],
   },
   {
-    id: 5,
+    id: '5',
     title: 'Саджанець яблуні «Голден Делішес»',
     sku: 'SD-0005',
     category: 'seedlings',
@@ -142,7 +142,7 @@ export const products: readonly Product[] = [
     ],
   },
   {
-    id: 6,
+    id: '6',
     title: 'Насіння огірка «Ніжинський»',
     sku: 'NS-0006',
     category: 'seeds',
@@ -168,7 +168,7 @@ export const products: readonly Product[] = [
     ],
   },
   {
-    id: 7,
+    id: '7',
     title: 'Добриво комплексне NPK 16-16-16, 1 кг',
     sku: 'DB-0007',
     category: 'soil',
@@ -194,7 +194,7 @@ export const products: readonly Product[] = [
     ],
   },
   {
-    id: 8,
+    id: '8',
     title: 'Цибулини тюльпанів «Рожевий світанок», 10 шт.',
     sku: 'CB-0008',
     category: 'seedlings',
@@ -220,7 +220,7 @@ export const products: readonly Product[] = [
     ],
   },
   {
-    id: 9,
+    id: '9',
     title: 'Гарбуз «Мускатний», насіння',
     sku: 'NS-0009',
     category: 'seeds',
@@ -246,7 +246,7 @@ export const products: readonly Product[] = [
     ],
   },
   {
-    id: 10,
+    id: '10',
     title: 'Ехінацея пурпурова, насіння',
     sku: 'NS-0010',
     category: 'seeds',
@@ -271,7 +271,7 @@ export const products: readonly Product[] = [
     ],
   },
   {
-    id: 11,
+    id: '11',
     title: 'Єрусалимський артишок (топінамбур), 1 кг бульб',
     sku: 'SD-0011',
     category: 'seedlings',
@@ -297,7 +297,7 @@ export const products: readonly Product[] = [
     ],
   },
   {
-    id: 12,
+    id: '12',
     title: 'Жоржини «Вогняна куля», 3 бульби',
     sku: 'CB-0012',
     category: 'seedlings',
@@ -322,7 +322,7 @@ export const products: readonly Product[] = [
     ],
   },
   {
-    id: 13,
+    id: '13',
     title: 'Ірис сибірський, саджанець',
     sku: 'SD-0013',
     category: 'seedlings',
@@ -347,7 +347,7 @@ export const products: readonly Product[] = [
     ],
   },
   {
-    id: 14,
+    id: '14',
     title: 'Їстівна жимолость «Блакитне веретено», саджанець',
     sku: 'SD-0014',
     category: 'seedlings',

@@ -34,7 +34,7 @@ export interface ProductPackage {
 }
 
 export interface Product {
-  readonly id: number;
+  readonly id: string; // рядок: json-server 1.x зберігає й видає id лише рядками
   title: string;
   sku: string; // AA-0000
   category: Category;

@@ -13,7 +13,7 @@ export const CARD_ACTIONS = ['favorite', 'toggle-description'] as const;
 export type CardAction = (typeof CARD_ACTIONS)[number];
 
 /** Що робить точка входу після натискання «У вибране». */
-export type FavoriteToggleHandler = (id: number, pressed: boolean) => void;
+export type FavoriteToggleHandler = (id: string, pressed: boolean) => void;
 
 /** dataset.action має тип string | undefined: атрибута може не бути. */
 export function isCardAction(value: string | undefined): value is CardAction {
@@ -53,8 +53,8 @@ function runAction(
   switch (action) {
     case 'favorite': {
       const pressed = toggleFavorite(button);
-      const id = Number(card.dataset.id ?? '');
-      if (Number.isInteger(id)) {
+      const id = card.dataset.id ?? '';
+      if (id !== '') {
         onFavoriteToggle(id, pressed);
       }
       break;

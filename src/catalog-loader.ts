@@ -31,7 +31,7 @@ export interface CatalogView {
 }
 
 export interface CatalogRenderOptions {
-  favorites: ReadonlySet<number>;
+  favorites: ReadonlySet<string>;
   resetFormId: string;
 }
 

@@ -94,7 +94,7 @@ export function formatAvailability(inStock) {
  */
 export function buildDetailsUrl(id, baseHref) {
     const url = new URL('details.html', baseHref);
-    url.searchParams.set('id', String(id));
+    url.searchParams.set('id', id);
     return url.href;
 }
 /** Адреса зображення потрібної ширини: ('pruner', 400) → 'images/products/pruner-400.jpg'. */

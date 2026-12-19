@@ -158,17 +158,20 @@ export function countByCategory(items: readonly Product[]): Record<Category, num
 
 /* ---------- Пошук за ідентифікатором ---------- */
 
-/** Узагальнений пошук: працює для будь-якого масиву об'єктів із числовим id. */
-export function findById<T extends { readonly id: number }>(
+/** Узагальнений пошук: працює для будь-якого масиву об'єктів з рядковим id. */
+export function findById<T extends { readonly id: string }>(
   items: readonly T[],
-  id: number,
+  id: string,
 ): T | undefined {
   return items.find((item) => item.id === id);
 }
 
-/** Параметр адреси - дані від користувача: лише додатне ціле без зайвих символів. */
-export function parseId(rawId: string): number | null {
-  return /^[1-9][0-9]{0,5}$/.test(rawId) ? Number(rawId) : null;
+/**
+ * Параметр адреси - дані від користувача: латинські літери, цифри, «-» і «_»,
+ * до 40 символів (так виглядають id json-server, наприклад «7» чи «DXhCG3jlYR8»).
+ */
+export function parseId(rawId: string): string | null {
+  return /^[A-Za-z0-9_-]{1,40}$/.test(rawId) ? rawId : null;
 }
 
 /**

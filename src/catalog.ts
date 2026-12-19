@@ -7,7 +7,7 @@ import type { Product } from './types/product.js';
 const EMPTY_MESSAGE = 'Нічого не знайдено. Змініть запит або оберіть іншу категорію.';
 
 export interface CatalogOptions {
-  favorites?: ReadonlySet<number>; // id товарів у вибраному
+  favorites?: ReadonlySet<string>; // id товарів у вибраному
   query?: string;
   emptyMessage?: string;
   resetFormId?: string | null; // форма, яку скидає кнопка порожнього стану
@@ -48,7 +48,7 @@ export function renderCatalog(
   baseHref: string,
   options: CatalogOptions = {},
 ): number {
-  const { favorites = new Set<number>(), query = '', emptyMessage = EMPTY_MESSAGE, resetFormId = null } = options;
+  const { favorites = new Set<string>(), query = '', emptyMessage = EMPTY_MESSAGE, resetFormId = null } = options;
   if (items.length === 0) {
     list.replaceChildren(createEmptyState(emptyMessage, resetFormId));
     return 0;
