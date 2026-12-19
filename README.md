@@ -1,6 +1,6 @@
 # Грядка — сайт каталогу товарів для саду й городу
 
-**Клієнтські технології Web-програмування. Лабораторна робота №13.** Асинхронний сервіс даних: проміси, async/await, скасування та обробка помилок.
+**Клієнтські технології Web-програмування. Лабораторна робота №14.** Читання даних з REST API: fetch, стани завантаження, обробка помилок і повторна спроба.
 
 Виконав: Конопля Іван, ІН-42/1.
 
@@ -22,7 +22,8 @@
 ## Структура
 
 ```
-Lab13/
+Lab14/
+├── api/db.json      (дані REST API для json-server)
 ├── package.json, package-lock.json, tsconfig.json
 ├── src/             (вихідний код TypeScript)
 ├── js/              (результат компіляції, не редагувати)
@@ -47,6 +48,46 @@ Lab13/
 ## Джерела медіа
 
 Ілюстрації товарів і відео створено для цього проєкту на основі емодзі зі шрифту Segoe UI Emoji (Microsoft, Windows); фото зі сторонніх сайтів не використовуються.
+
+## REST API (ЛР 14)
+
+Локально сайт читає дані з REST API на основі [json-server](https://github.com/typicode/json-server) 1.0.0-beta.15 (версію зафіксовано в `package.json`). Дані - у файлі `api/db.json`: колекції `products` (14 товарів) і `reviews` (6 відгуків для 3 товарів), назви полів - зі словника моделі. Ідентифікатори - рядки: json-server 1.x зберігає й видає `id` лише рядками.
+
+```
+npm install
+npm run api        # REST API на http://localhost:3000/
+npm run watch      # компілятор у режимі стеження
+                   # + Live Server або python -m http.server для сторінок
+```
+
+| Метод сервісу | Запит |
+|---|---|
+| `getProducts` | `GET /products` |
+| `getProduct(id)` | `GET /products/5`, для неіснуючого - 404 |
+| `getProductsByCategory(category)` | `GET /products?category=seeds` |
+| `searchProducts(query)` | `GET /products?_where={"or":[{"title":{"contains":"…"}},{"summary":…},{"description":…}]}` |
+| `getReviews(productId)` | `GET /reviews?_where={"productId":{"eq":"1"}}` |
+
+Для відгуків використано `_where`, а не `?productId=1`: значення звичайного параметра json-server перетворює на число й не знаходить рядок `"1"`.
+
+| Модуль | Що в ньому |
+|---|---|
+| `src/config.ts` | `API_BASE_URL` (зі скісною рискою в кінці), `REQUEST_TIMEOUT_MS`, `DataSource`, `readDataSource` |
+| `src/errors.ts` | додано `HttpError` (поле `status`), `NetworkError` (причина в `cause`), `ParseError`, `isTimeoutError` |
+| `src/http-service.ts` | `FetchFn`, `buildUrl`, `buildSearchParams`, `buildEqualsParams`, `requestText`, `createHttpService` |
+| `src/retry.ts` | `RetryOptions`, `isRetryable`, `backoffDelay`, `retry` - до 3 спроб, база 500 мс, випадкова складова |
+| `src/load-state.ts` | `LoadState<T>`, `ErrorInfo`, `describeError`, `toListState` |
+| `src/catalog-view.ts` | `CatalogView`, `renderCatalogState`: 6 скелетних карток, порожній стан, помилка з кнопкою повтору |
+| `src/details-view.ts` | `DetailsState`, `renderDetailsState`: завантаження, товар, «не знайдено» без повтору, помилка з повтором |
+| `src/create-service.ts` | `createService` - єдине місце вибору API чи імітації |
+
+Тіло відповіді читається `text()` і розбирається `parseList`/`parseOne` з ЛР 13, а не `json()`: у TypeScript `json()` повертає `any`. Автоматично повторюються лише `NetworkError`, `HttpError` 5xx і 429 та тайм-аут; 404, інші 4xx, `ParseError` і скасування - ні. Кожна спроба має власний тайм-аут 5 с.
+
+Джерело даних: на `localhost` і `127.0.0.1` - API, на інших адресах (GitHub Pages) - імітація з ЛР 13; параметр `?source=api` або `?source=mock` має пріоритет.
+
+**Перевірки.** Тимчасовий модуль `src/checks.ts` (20 перевірок з підміненою функцією `fetch`: список, 404, `NetworkError` з `TypeError` у `cause`, `ParseError`, 500, повтор після 503 - два виклики, 404 - один, постійна 500 - три, `backoffDelay`, `isRetryable`, `buildUrl`, `buildSearchParams`, `toListState`, `describeError`, `readDataSource`) виконувався `npm run checks` без `Assertion failed` і видалений перед фінальним комітом.
+
+**Експерименти** (подробиці - у звіті): запит пошуку з закодованим `_where` і `Access-Control-Allow-Origin: *`; скелетні картки за повільної мережі (висота скелета 689 px, картки 691 px - сторінка не стрибає); заблокований `/products` - три спроби з паузами ≈ 290 і ≈ 670 мс, потім «Немає з'єднання» і кнопка; зупинений сервер - те саме повідомлення; затримка 6 с - три спроби по 5 с і «Сервер не відповідає»; `details.html?id=x9` - один запит 404 і «Позицію не знайдено» без кнопки; `json()` замість розбору пропускає ціну-рядок і ламає середню ціну; `?source=mock` і GitHub Pages працюють без сервера.
 
 ## Асинхронний сервіс даних (ЛР 13)
 
@@ -219,4 +260,4 @@ npm run typecheck    # лише перевірка типів (tsc --noEmit)
 
 ## Сайт
 
-https://konoplyai.github.io/Lab13/
+https://konoplyai.github.io/Lab14/ (на GitHub Pages сайт працює з імітацією сервісу)
